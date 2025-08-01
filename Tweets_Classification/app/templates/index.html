@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tweets Classification Model</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-color: #1e1e2f;
+            --primary-color: #5c67f2;
+            --text-color: #f5f5f5;
+            --secondary-text: #bbb;
+            --success-color: #00ffab;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 1s ease;
+        }
+
+        h2 {
+            margin-bottom: 24px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        label {
+            font-size: 16px;
+            color: var(--secondary-text);
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2b2b3d;
+            color: var(--text-color);
+        }
+
+        input[type="submit"] {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #464eff;
+        }
+
+        h3 {
+            margin-top: 24px;
+            color: var(--success-color);
+            text-align: center;
+        }
+
+        h4 {
+            margin-top: 24px;
+            color: var(--secondary-text);
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Tweets Classification</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Select Model</label>
+            <select name="model">
+                <option value="ML">Machine Learning Based</option>
+                <option value="DL">Deep Learning Based</option>
+            </select>
+
+            <label for="tweet">Enter Tweet:</label>
+            <input type="text" name="text" id="tweet" value="{{ request.POST.text }}" required>
+
+            <input type="submit" value="Submit">
+        </form>
+
+        {% if result %}
+            <h3>Prediction: {{ result }}</h3>
+        {% else %}
+            <h4>No result yet</h4>
+        {% endif %}
+    </div>
+</body>
+</html>
